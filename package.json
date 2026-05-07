@@ -1,0 +1,37 @@
+{
+  "name": "rag-demo-langchain-chroma",
+  "version": "0.1.0",
+  "description": "Production-style RAG service: PDF ingestion → chunking → embeddings → ChromaDB → Anthropic Claude synthesis. Express + LangChain.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "ingest": "node src/scripts/ingest.js",
+    "chroma:up": "docker compose up -d chroma",
+    "chroma:down": "docker compose down"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.0",
+    "@langchain/anthropic": "^0.3.0",
+    "@langchain/community": "^0.3.0",
+    "@langchain/core": "^0.3.0",
+    "@langchain/openai": "^0.3.0",
+    "chromadb": "^1.9.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "multer": "^1.4.5-lts.1",
+    "pdf-parse": "^1.1.1",
+    "zod": "^3.23.8"
+  },
+  "license": "MIT",
+  "author": "Tran Phong <fcmunchen1901@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/phong28zk/rag-demo-langchain-chroma.git"
+  },
+  "keywords": ["rag", "langchain", "chromadb", "anthropic", "claude", "vector-db", "embeddings", "llm"]
+}
